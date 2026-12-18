@@ -49,7 +49,11 @@ plot(sffdr_out, rng = c(0, 1e-6))
 # fpi0 <- fpi0est(p, mpi0, indep_snps = indep_snps)
 # 
 # # Recommended: cross-fit by chromosome (chr: the chromosome of each SNP)
-# sffdr_out <- sffdr(p, fpi0 = fpi0$fpi0, folds = chr, nfolds = 5)
+# sffdr_out <- sffdr(p, fpi0 = fpi0$fpi0, folds = chr)
+# 
+# # Alternative: pi0 is also estimated by chromosome (from the other chromosomes)
+# fpi0 <- fpi0est(p, mpi0, indep_snps = indep_snps, folds = chr)
+# sffdr_out <- sffdr(p, fpi0 = fpi0$fpi0, folds = chr)
 # 
 # # Without LD-independent SNPs (slower): pi0 is estimated in the same folds
 # fpi0 <- fpi0est(p, pi0_model(z = z), folds = chr, nfolds = 5)
@@ -60,23 +64,23 @@ plot(sffdr_out, rng = c(0, 1e-6))
 # zt <- cbind(mpi0$zt, ld = log(ld_score))
 # fmod <- update(mpi0$fmod, ~ . + ns(ld, df = 3))
 # fpi0 <- fpi0est(p, z = zt, pi0_model = fmod, indep_snps = indep_snps)
-# sffdr_out <- sffdr(p, fpi0 = fpi0$fpi0, folds = chr, nfolds = 5)
+# sffdr_out <- sffdr(p, fpi0 = fpi0$fpi0, folds = chr)
 
 ## ----eval = FALSE-------------------------------------------------------------
 # w <- 1 / ld_score
 # mpi0 <- pi0_model(z, weights = w)
 # fpi0 <- fpi0est(p, mpi0, weights = w)
-# sffdr_out <- sffdr(p, fpi0 = fpi0$fpi0, folds = chr, nfolds = 5)
+# sffdr_out <- sffdr(p, fpi0 = fpi0$fpi0, folds = chr)
 
 ## ----eval = FALSE-------------------------------------------------------------
 # mpi0 <- pi0_model_echisq(echisq, indep_snps = indep_snps)
 # fpi0 <- fpi0est(p, mpi0, indep_snps = indep_snps)
-# sffdr_out <- sffdr(p, fpi0 = fpi0$fpi0, surrogate = echisq, folds = chr, nfolds = 5)
+# sffdr_out <- sffdr(p, fpi0 = fpi0$fpi0, surrogate = echisq, folds = chr)
 
 ## ----eval = FALSE-------------------------------------------------------------
 # mpi0 <- pi0_model_echisq(cbind(echisq = echisq, ld = ld_score), indep_snps = indep_snps)
 # fpi0 <- fpi0est(p, mpi0, indep_snps = indep_snps)
-# sffdr_out <- sffdr(p, fpi0 = fpi0$fpi0, folds = chr, nfolds = 5)
+# sffdr_out <- sffdr(p, fpi0 = fpi0$fpi0, folds = chr)
 
 ## ----eval = FALSE-------------------------------------------------------------
 # # Create model (can include other variables (e.g., MAF) or specify more complicated models)
